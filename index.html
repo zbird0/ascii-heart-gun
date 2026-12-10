@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASCII Kalp Tabancası</title>
+<title>ASCII Heart Gun</title>
+<meta name="description" content="A glass water gun that fires heart rings, rendered entirely in ASCII in the browser.">
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{display:block;touch-action:none;cursor:grab}
@@ -15,7 +16,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hint">tıkla / space: tetik · sürükle: döndür</div>
+<div id="hint">click / space: fire · drag: rotate</div>
 <script>
 (() => {
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');

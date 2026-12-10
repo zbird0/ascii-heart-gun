@@ -1,22 +1,45 @@
-# ascii-heart-gun
+# ASCII Heart Gun
 
-A glass water gun that fires heart rings, drawn entirely in ASCII characters in the browser. One HTML file, no libraries.
+A glass water gun that fires heart rings, rendered entirely in ASCII characters in the browser.
+Single HTML file, no dependencies, no build step.
 
-Every pull of the trigger launches five heart rings in a row. Each ring grows, wobbles and drips as it flies, then fades. The gun kicks back, the liquid in its tank drops and sloshes, and an ECG coil inside the body lights up.
+**[Live demo](https://zbird0.github.io/ascii-heart-gun/)**
 
-## Run it
+## Features
 
-Open `index.html` in any modern browser. No build step, no server.
+- Every trigger pull fires a burst of five heart rings that grow, wobble, drip and fade as they fly.
+- The gun recoils on each shot; the liquid in its tank drains, sloshes and slowly refills.
+- An ECG-shaped coil inside the body lights up with every shot.
+- Glass-like rendering: dark faces, bright Fresnel rims and a visible interior.
+- Fires on its own when idle, so it works as an ambient loop.
 
 ## Controls
 
-- **Click** or **Space**: pull the trigger
-- **Drag**: rotate the scene
-- If you leave it alone, it fires by itself every couple of seconds.
+| Input | Action |
+| --- | --- |
+| Click / Space | Pull the trigger |
+| Drag | Rotate the scene |
+
+## Running locally
+
+Clone the repository and open `index.html` in any modern browser:
+
+```bash
+git clone https://github.com/zbird0/ascii-heart-gun.git
+cd ascii-heart-gun
+open index.html   # or double-click the file
+```
 
 ## How it works
 
-- The gun is a 3D point cloud made of rounded boxes, tubes and a liquid volume. Every point is projected each frame and written into a character grid, with a depth test.
-- Glass is faked with Fresnel shading: dark faces, bright rims. The interior (coil, rails, spring, liquid) is drawn over the shell so it shows through.
-- Heart rings follow the classic heart curve `x = sin³t`, `y = (13cos t − 5cos 2t − 2cos 3t − cos 4t) / 16`, swept into a tube.
-- Bloom is a quarter-size blurred copy of the frame added back on top.
+1. **Geometry.** The gun is a 3D point cloud built from rounded boxes, tubes and a liquid volume, generated once at startup.
+2. **Projection.** Each frame, every point is rotated, projected with perspective and written into a character grid with a per-cell depth test.
+3. **Shading.** Brightness comes from Fresnel and specular terms and is mapped onto the character ramp ` .:-=+*#%@`.
+4. **Heart rings.** Each ring follows the parametric heart curve
+   `x = sin³(t)`, `y = (13cos t − 5cos 2t − 2cos 3t − cos 4t) / 16`,
+   swept into a tube and animated along the barrel direction.
+5. **Bloom.** A quarter-resolution blurred copy of the frame is composited back with additive blending.
+
+## Author
+
+Made by [@zbird0](https://github.com/zbird0).

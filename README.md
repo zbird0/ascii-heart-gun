@@ -1,3 +1,7 @@
+![Animated project preview](preview.gif)
+
+[Watch the full MP4](preview.mp4)
+
 # ASCII Heart Gun
 
 A glass water gun that fires heart rings, rendered entirely in ASCII characters in the browser.
